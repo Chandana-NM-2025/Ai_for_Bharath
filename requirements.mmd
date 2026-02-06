@@ -1,0 +1,76 @@
+graph TB
+    subgraph Problem["Problem Statement"]
+        P1["Large software teams face production incidents and rollbacks<br/>due to unclear understanding of code change impacts"]
+        P2["Knowledge about dependencies and risky modules<br/>locked with senior engineers"]
+        P3["Junior/mid-level engineers struggle with release readiness<br/>leading to reactive firefighting"]
+    end
+
+    subgraph Users["User Personas"]
+        U1["👨‍💻 Software Developer<br/>- Raises PRs<br/>- Needs impact visibility<br/>- Wants confidence before merge"]
+        U2["🧪 QA Engineer<br/>- Plans test coverage<br/>- Needs risk areas identified<br/>- Prioritizes testing effort"]
+        U3["🚀 DevOps/Release Manager<br/>- Approves releases<br/>- Manages deployment risk<br/>- Coordinates stakeholders"]
+        U4["👔 Tech Lead<br/>- Reviews architecture impact<br/>- Makes go/no-go decisions<br/>- Mentors team"]
+    end
+
+    subgraph Functional["Functional Requirements"]
+        F1["FR-1: Code Change Analysis<br/>- Parse PR diffs and file changes<br/>- Identify modified modules/services<br/>- Detect API contract changes"]
+        F2["FR-2: Dependency Mapping<br/>- Map service dependencies<br/>- Identify downstream consumers<br/>- Track database schema dependencies"]
+        F3["FR-3: Historical Intelligence<br/>- Analyze past incidents by module<br/>- Learn from rollback patterns<br/>- Correlate commits with failures"]
+        F4["FR-4: Risk Prediction<br/>- Calculate risk score (Low/Medium/High)<br/>- Identify blast radius<br/>- Predict failure probability"]
+        F5["FR-5: Impact Report Generation<br/>- Release readiness summary<br/>- Impacted components list<br/>- Suggested test checklist<br/>- Risk mitigation steps<br/>- Stakeholder notification list"]
+        F6["FR-6: Human-in-the-Loop<br/>- Review and approval workflow<br/>- Override AI recommendations<br/>- Feedback capture for learning"]
+        F7["FR-7: Integration Capabilities<br/>- GitHub/GitLab/Bitbucket integration<br/>- JIRA/ServiceNow incident linking<br/>- Slack/Teams notifications<br/>- CI/CD pipeline hooks"]
+    end
+
+    subgraph NonFunctional["Non-Functional Requirements"]
+        NF1["NFR-1: Performance<br/>- Analysis complete within 2 minutes<br/>- Support 1000+ concurrent PRs<br/>- Real-time dashboard updates"]
+        NF2["NFR-2: Scalability<br/>- Handle codebases up to 10M LOC<br/>- Support 500+ microservices<br/>- Process 5 years of history"]
+        NF3["NFR-3: Security<br/>- Encrypted data at rest and transit<br/>- Role-based access control<br/>- Audit logging<br/>- No code exposure outside org"]
+        NF4["NFR-4: Reliability<br/>- 99.9% uptime SLA<br/>- Graceful degradation<br/>- Fallback to manual review"]
+        NF5["NFR-5: Explainability<br/>- Transparent AI reasoning<br/>- Traceable predictions<br/>- Confidence scores<br/>- Evidence-based recommendations"]
+        NF6["NFR-6: Usability<br/>- Intuitive dashboard<br/>- Mobile-responsive UI<br/>- < 5 minute onboarding<br/>- Multi-language support"]
+    end
+
+    subgraph Assumptions["Assumptions & Constraints"]
+        A1["✓ Teams use Git-based version control"]
+        A2["✓ CI/CD pipelines are in place"]
+        A3["✓ Incident tracking system exists"]
+        A4["✓ Minimum 6 months historical data available"]
+        A5["✗ No automatic production deployment"]
+        A6["✗ Does not replace code review process"]
+        A7["✗ Requires initial training period"]
+    end
+
+    subgraph Metrics["Success Metrics (KPIs)"]
+        M1["📉 Reduction Metrics<br/>- 40% reduction in production incidents<br/>- 50% reduction in rollbacks<br/>- 30% reduction in MTTR"]
+        M2["📈 Improvement Metrics<br/>- 60% faster release decisions<br/>- 70% improved test coverage<br/>- 80% prediction accuracy"]
+        M3["👥 Team Metrics<br/>- 50% faster junior onboarding<br/>- 40% reduced senior engineer dependency<br/>- 90% user adoption rate"]
+        M4["💼 Business Metrics<br/>- 25% increase in release frequency<br/>- 35% reduction in incident costs<br/>- Improved customer satisfaction"]
+    end
+
+    subgraph DataReq["Data Requirements"]
+        D1["Input Data<br/>- Git commits and diffs<br/>- PR metadata<br/>- Code structure and dependencies<br/>- Test coverage reports"]
+        D2["Historical Data<br/>- Incident tickets<br/>- Rollback records<br/>- Deployment logs<br/>- Performance metrics"]
+        D3["Context Data<br/>- Service topology<br/>- API contracts<br/>- Database schemas<br/>- Team ownership"]
+    end
+
+    subgraph Workflow["Core Workflow"]
+        W1["1. Developer raises PR"]
+        W2["2. System triggers analysis"]
+        W3["3. AI analyzes changes + context"]
+        W4["4. Generate impact report"]
+        W5["5. Human review and decision"]
+        W6["6. Capture feedback"]
+        W7["7. Continuous learning"]
+        
+        W1 --> W2 --> W3 --> W4 --> W5 --> W6 --> W7
+    end
+
+    style Problem fill:#ffcccc
+    style Users fill:#cce5ff
+    style Functional fill:#d4edda
+    style NonFunctional fill:#fff3cd
+    style Assumptions fill:#e7e7e7
+    style Metrics fill:#d1ecf1
+    style DataReq fill:#f8d7da
+    style Workflow fill:#d4edda
